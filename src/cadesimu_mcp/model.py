@@ -81,3 +81,32 @@ class SinglePhaseLightingSpec:
     lamp: str = "H1"
     title: str = "Auralis Monofasico"
     include_explanations: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class AtsSpec:
+    """Mains / single-phase generator transfer with phase bridging (KM2) for a home."""
+
+    main_switch: str = "Q1"
+    mains_contactor: str = "KM1"
+    generator_contactor: str = "KM2"
+    phase_relay: str = "KA1"
+    start_relay: str = "KA2"
+    return_timer: str = "KT1"
+    generator_timer: str = "KT2"
+    generator: str = "GG"
+    return_delay_seconds: int = 10
+    generator_delay_seconds: int = 5
+    title: str = "ATS red - grupo monofasico"
+
+
+@dataclass(frozen=True, slots=True)
+class AtsKitSpec:
+    """Typical single-phase ATS kit: one 2 NO + 2 NC contactor (CJX2-2508) and a 220 V relay."""
+
+    contactor: str = "KM1"
+    sense_relay: str = "KA1"
+    start_relay: str = "KA2"
+    mains_switch: str = "S1"
+    load_lamp: str = "H1"
+    title: str = "ATS monofasico tipico (kit)"

@@ -4,6 +4,7 @@ from ..annotations import single_phase_lighting_annotations
 from ..layout import SinglePhaseLightingLayout
 from ..model import SinglePhaseLightingSpec
 from ..records import (
+    fit_to_frame,
     indicator_lamp,
     maintained_switch_no,
     neutral_wire,
@@ -124,4 +125,4 @@ def build_single_phase_lighting_circuit(
         for annotation in single_phase_lighting_annotations(spec, layout):
             records.append(text_label(len(records), annotation))
 
-    return serialize_records(records, spec.title)
+    return serialize_records(fit_to_frame(records), spec.title)

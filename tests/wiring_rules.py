@@ -11,6 +11,7 @@ JUNCTION = 4001
 
 THREE_POLE = ((0, 0), (6, 0), (12, 0))
 TWO_TERMINAL = ((0, 0), (0, 12))
+FOUR_POLE = ((0, 0), (6, 0), (12, 0), (18, 0))
 # (dx, dy) offsets of the terminals that a generated circuit must wire.
 TERMINALS: dict[int, tuple[tuple[int, int], ...]] = {
     3004: THREE_POLE,
@@ -23,12 +24,19 @@ TERMINALS: dict[int, tuple[tuple[int, int], ...]] = {
     8018: TWO_TERMINAL,
     8001: TWO_TERMINAL,
     8000: TWO_TERMINAL,
+    8008: TWO_TERMINAL,
     7000: TWO_TERMINAL,
     7001: TWO_TERMINAL,
     7004: TWO_TERMINAL,
     7005: TWO_TERMINAL,
     9000: TWO_TERMINAL,
     9004: TWO_TERMINAL,
+    3006: ((0, 0), (6, 0), (12, 0), (18, 0)),
+    3003: ((0, 0), (6, 0)),
+    2002: FOUR_POLE + tuple((dx, 12) for dx, _ in FOUR_POLE),
+    2005: FOUR_POLE + tuple((dx, 12) for dx, _ in FOUR_POLE),
+    9040: ((0, 0), (6, 0), (12, 0), (0, 12)),
+    9008: TWO_TERMINAL,
     3000: ((0, 0),),
     3001: ((0, 0),),
 }

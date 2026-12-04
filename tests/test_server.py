@@ -22,4 +22,6 @@ def test_expected_mcp_tools_are_registered() -> None:
         "generate_single_phase_lighting_circuit",
         "generate_reversing_starter",
         "generate_star_delta_starter",
+        "generate_ats_single_phase_generator",
+        "generate_ats_kit_single_phase",
     } <= names
