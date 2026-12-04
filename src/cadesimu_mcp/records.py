@@ -64,6 +64,20 @@ def three_phase_motor(index: int, reference: str, x: int, y: int) -> str:
     )
 
 
+def star_delta_motor(index: int, reference: str, x: int, y: int) -> str:
+    """Six-terminal motor "Motor trifasico YD" (type 1001), from a CADe_SIMU v4.2 save.
+
+    Terminals: U1 (x, y), V1 (x+6, y), W1 (x+12, y), PE (x+18, y);
+    W2 (x, y+24), U2 (x+6, y+24), V2 (x+12, y+24). Tail ``14*15`` as in a wired,
+    simulated save (muestras/12_motor_yd_estrella_manual.cad).
+    """
+    ref = normalize_reference(reference)
+    return (
+        f"*{index}*1001#{ref}##U1#V1#W1#PE#W2#U2#V2#*1*1*1*1*1*1*1*0*"
+        f"{x}*{y}*0*0*-12*-6*24*27*0*0*0*1*0*14*15"
+    )
+
+
 def two_pole_rcd(index: int, reference: str, x: int, y: int) -> str:
     """Observed two-pole residual-current device (type 6005)."""
     ref = normalize_reference(reference)

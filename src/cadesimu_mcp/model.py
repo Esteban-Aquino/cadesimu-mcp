@@ -54,6 +54,23 @@ class ReversingStarterSpec:
 
 
 @dataclass(frozen=True, slots=True)
+class StarDeltaSpec:
+    """Names for a star-delta starter: KM1 line, KM2 star, KM3 delta, KT1 on-delay timer."""
+
+    protection: str = "QF1"
+    line_contactor: str = "KM1"
+    star_contactor: str = "KM2"
+    delta_contactor: str = "KM3"
+    timer: str = "KT1"
+    overload: str = "FR1"
+    motor: str = "M1"
+    stop_button: str = "S0"
+    start_button: str = "S1"
+    delay_seconds: int = 5
+    title: str = "Estrella-triangulo"
+
+
+@dataclass(frozen=True, slots=True)
 class SinglePhaseLightingSpec:
     """Names and presentation options for a protected single-phase lamp circuit."""
 

@@ -21,4 +21,5 @@ def test_expected_mcp_tools_are_registered() -> None:
         "generate_direct_starter_reference_clone",
         "generate_single_phase_lighting_circuit",
         "generate_reversing_starter",
+        "generate_star_delta_starter",
     } <= names

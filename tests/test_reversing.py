@@ -115,3 +115,9 @@ def test_custom_references() -> None:
     refs = [r.reference for r in CadDocument.parse(build_reversing_starter(spec)).records]
     assert refs.count("-KMD") == 4  # power, coil, self-hold NO, interlock NC
     assert refs.count("-KMI") == 4
+
+
+def test_shared_wiring_rules() -> None:
+    from wiring_rules import assert_wiring_rules
+
+    assert_wiring_rules(_doc())

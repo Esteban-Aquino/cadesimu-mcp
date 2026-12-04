@@ -9,10 +9,12 @@ from .generator import (
     PowerCircuitSpec,
     ReversingStarterSpec,
     SinglePhaseLightingSpec,
+    StarDeltaSpec,
     build_direct_starter_reference_clone,
     build_direct_starter_with_control,
     build_reversing_starter,
     build_single_phase_lighting_circuit,
+    build_star_delta_starter,
     build_three_phase_power_circuit,
 )
 from .validation import VALIDATION_STATUS
@@ -186,6 +188,47 @@ def generate_reversing_starter(
         "next_step": (
             "Open in CADe_SIMU: close QF1, S1 -> forward, S2 ignored, S0 stops, "
             "S2 -> reverse, S1 ignored, FR1 trip stops."
+        ),
+    }
+
+
+@mcp.tool()
+def generate_star_delta_starter(
+    protection: str = "QF1",
+    line_contactor: str = "KM1",
+    star_contactor: str = "KM2",
+    delta_contactor: str = "KM3",
+    timer: str = "KT1",
+    overload: str = "FR1",
+    motor: str = "M1",
+    stop_button: str = "S0",
+    start_button: str = "S1",
+    delay_seconds: int = 5,
+    title: str = "Estrella-triangulo",
+) -> dict[str, object]:
+    """Generate a star-delta starter: KM1 line, KM2 star, KM3 delta, KT1 on-delay timer."""
+    cad_text = build_star_delta_starter(
+        StarDeltaSpec(
+            protection=protection,
+            line_contactor=line_contactor,
+            star_contactor=star_contactor,
+            delta_contactor=delta_contactor,
+            timer=timer,
+            overload=overload,
+            motor=motor,
+            stop_button=stop_button,
+            start_button=start_button,
+            delay_seconds=delay_seconds,
+            title=title,
+        )
+    )
+    return {
+        "validated_in_cadesimu": True,
+        "record_count": len(CadDocument.parse(cad_text).records),
+        "cad_text": cad_text,
+        "next_step": (
+            "Open in CADe_SIMU: close QF1, S1 -> KM1+KM2 (star) + KT1; after the delay KM2 "
+            "drops and KM3 (delta) closes; KM2 and KM3 never together; S0 and FR1 stop."
         ),
     }
 
