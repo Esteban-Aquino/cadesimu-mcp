@@ -39,6 +39,21 @@ class DirectStarterSpec:
 
 
 @dataclass(frozen=True, slots=True)
+class ReversingStarterSpec:
+    """Names for a reversing starter with electrical interlock (KM1 forward, KM2 reverse)."""
+
+    protection: str = "QF1"
+    forward_contactor: str = "KM1"
+    reverse_contactor: str = "KM2"
+    overload: str = "FR1"
+    motor: str = "M1"
+    stop_button: str = "S0"
+    forward_button: str = "S1"
+    reverse_button: str = "S2"
+    title: str = "Inversion de giro"
+
+
+@dataclass(frozen=True, slots=True)
 class SinglePhaseLightingSpec:
     """Names and presentation options for a protected single-phase lamp circuit."""
 

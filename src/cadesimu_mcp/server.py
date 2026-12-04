@@ -7,9 +7,11 @@ from .components import TYPE_CODES, type_name
 from .generator import (
     DirectStarterSpec,
     PowerCircuitSpec,
+    ReversingStarterSpec,
     SinglePhaseLightingSpec,
     build_direct_starter_reference_clone,
     build_direct_starter_with_control,
+    build_reversing_starter,
     build_single_phase_lighting_circuit,
     build_three_phase_power_circuit,
 )
@@ -147,6 +149,44 @@ def generate_direct_starter_reference_clone(
         "record_count": len(CadDocument.parse(cad_text).records),
         "cad_text": cad_text,
         "next_step": "Open in CADe_SIMU and test one momentary START, then STOP.",
+    }
+
+
+@mcp.tool()
+def generate_reversing_starter(
+    protection: str = "QF1",
+    forward_contactor: str = "KM1",
+    reverse_contactor: str = "KM2",
+    overload: str = "FR1",
+    motor: str = "M1",
+    stop_button: str = "S0",
+    forward_button: str = "S1",
+    reverse_button: str = "S2",
+    title: str = "Inversion de giro",
+) -> dict[str, object]:
+    """Generate a reversing starter: KM1/KM2 with L1-L3 swap and electrical interlock."""
+    cad_text = build_reversing_starter(
+        ReversingStarterSpec(
+            protection=protection,
+            forward_contactor=forward_contactor,
+            reverse_contactor=reverse_contactor,
+            overload=overload,
+            motor=motor,
+            stop_button=stop_button,
+            forward_button=forward_button,
+            reverse_button=reverse_button,
+            title=title,
+        )
+    )
+    return {
+        # Validated in CADe_SIMU v4.2 on 2026-12-04.
+        "validated_in_cadesimu": True,
+        "record_count": len(CadDocument.parse(cad_text).records),
+        "cad_text": cad_text,
+        "next_step": (
+            "Open in CADe_SIMU: close QF1, S1 -> forward, S2 ignored, S0 stops, "
+            "S2 -> reverse, S1 ignored, FR1 trip stops."
+        ),
     }
 
 

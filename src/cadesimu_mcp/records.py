@@ -137,20 +137,93 @@ def pushbutton_nc(index: int, reference: str, x: int, y: int) -> str:
     )
 
 
-def pushbutton_no(index: int, reference: str, x: int, y: int) -> str:
+def pushbutton_no(
+    index: int,
+    reference: str,
+    x: int,
+    y: int,
+    top_net: int = 20,
+    bottom_net: int = 19,
+) -> str:
     ref = normalize_reference(reference)
     return (
         f"*{index}*8000#{ref}##13#14######*1*1*0*0*0*0*0*0*"
-        f"{x}*{y}*0*0*-18*-3*6*15*0*0*0*1*0*20*19"
+        f"{x}*{y}*0*0*-18*-3*6*15*0*0*0*1*0*{top_net}*{bottom_net}"
     )
 
 
-def auxiliary_contact_no(index: int, reference: str, x: int, y: int) -> str:
+def auxiliary_contact_no(
+    index: int,
+    reference: str,
+    x: int,
+    y: int,
+    top_net: int = 20,
+    bottom_net: int = 19,
+) -> str:
+    """NO auxiliary contact 13-14; the last two fields are the networks of its terminals."""
     ref = normalize_reference(reference)
     return (
         f"*{index}*7000#{ref}##13#14######*1*1*0*0*0*0*0*0*"
-        f"{x}*{y}*0*0*-12*-3*6*15*0*0*0*1*0*0*19"
+        f"{x}*{y}*0*0*-12*-3*6*15*0*0*0*1*0*{top_net}*{bottom_net}"
     )
+
+
+def auxiliary_contact_nc(
+    index: int,
+    reference: str,
+    x: int,
+    y: int,
+    top_net: int = 0,
+    bottom_net: int = 0,
+    terminals: tuple[str, str] = ("21", "22"),
+) -> str:
+    """NC auxiliary contact (type 7001), observed in a controlled CADe_SIMU v4.2 save."""
+    ref = normalize_reference(reference)
+    first, second = terminals
+    return (
+        f"*{index}*7001#{ref}##{first}#{second}######*1*1*0*0*0*0*0*0*"
+        f"{x}*{y}*0*0*-12*-3*6*15*0*0*0*1*0*{top_net}*{bottom_net}"
+    )
+
+
+def on_delay_timer_coil(index: int, reference: str, x: int, y: int, seconds: int) -> str:
+    """On-delay timer coil (type 9004), validated in CADe_SIMU v4.2.
+
+    Hash fields after A1/A2 are observed as ``0#<seconds>`` with the x1 s range selected.
+    """
+    ref = normalize_reference(reference)
+    if seconds <= 0:
+        raise ValueError("timer delay must be a positive number of seconds")
+    return (
+        f"*{index}*9004#{ref}##A1#A2#0#{seconds}####*1*1*0*0*0*0*0*0*"
+        f"{x}*{y}*0*0*-15*-3*9*15*0*0*0*1*0*0*0"
+    )
+
+
+def _timed_contact(
+    index: int, type_code: int, reference: str, terminals: tuple[str, str],
+    x: int, y: int, top_net: int, bottom_net: int,
+) -> str:
+    ref = normalize_reference(reference)
+    first, second = terminals
+    return (
+        f"*{index}*{type_code}#{ref}##{first}#{second}######*1*1*0*0*0*0*0*0*"
+        f"{x}*{y}*0*0*-15*-3*6*15*0*0*0*1*0*{top_net}*{bottom_net}"
+    )
+
+
+def timed_contact_nc(
+    index: int, reference: str, x: int, y: int, top_net: int = 0, bottom_net: int = 0
+) -> str:
+    """On-delay NC contact 55-56 (type 7005): opens when the delay has elapsed."""
+    return _timed_contact(index, 7005, reference, ("55", "56"), x, y, top_net, bottom_net)
+
+
+def timed_contact_no(
+    index: int, reference: str, x: int, y: int, top_net: int = 0, bottom_net: int = 0
+) -> str:
+    """On-delay NO contact 67-68 (type 7004): closes when the delay has elapsed."""
+    return _timed_contact(index, 7004, reference, ("67", "68"), x, y, top_net, bottom_net)
 
 
 def contactor_coil(index: int, reference: str, x: int, y: int) -> str:

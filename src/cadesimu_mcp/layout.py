@@ -93,6 +93,46 @@ class ControlLayout:
 
 
 @dataclass(frozen=True, slots=True)
+class ReversingLayout:
+    """Coordinates for a reversing starter.
+
+    Every wire must END on a terminal or on a junction: control devices have terminals at
+    (x, y) and (x, y + 12). Phase-swap crossings are plain wire crossings with no endpoint
+    at the crossing point, so they do not connect.
+    """
+
+    # power side
+    x: int = 69
+    y: int = 51
+    phase_spacing: int = 6
+    reverse_x: int = 111
+    protection_y: int = 57
+    protection_bottom_y: int = 78
+    contactor_y: int = 99
+    contactor_bottom_y: int = 111
+    overload_y: int = 135
+    overload_bottom_y: int = 147
+    motor_y: int = 156
+    # control side
+    source_x: int = 150
+    forward_x: int = 171
+    forward_hold_x: int = 195
+    reverse_x_control: int = 219
+    reverse_hold_x: int = 243
+    source_y: int = 48
+    control_overload_y: int = 78
+    stop_y: int = 96
+    start_y: int = 114
+    interlock_y: int = 132
+    coil_y: int = 153
+    return_x: int = 153
+    return_y: int = 171
+
+    def phase_xs(self, origin: int) -> tuple[int, int, int]:
+        return (origin, origin + self.phase_spacing, origin + 2 * self.phase_spacing)
+
+
+@dataclass(frozen=True, slots=True)
 class SinglePhaseLightingLayout:
     """Coordinates for a vertical L/N/PE protection and lamp circuit."""
 

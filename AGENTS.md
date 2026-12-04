@@ -27,7 +27,7 @@ Manual CADe_SIMU validation truth:
 - Gate A — three-phase power render: **PASS**
 - Gate B — teaching annotations: **PASS**
 - Gate C — direct-starter control render: **PASS**
-- Gate D — direct-starter simulation: **IN PROGRESS**
+- Gate D — direct-starter simulation: **PASS** (2026-12-04)
 - Gate E — PE / protective earth: **PENDING**
 - Gate F — non-electrical leader/callout graphics: **PENDING**
 - Gate G — protected single-phase lighting simulation: **PENDING**
@@ -35,7 +35,18 @@ Manual CADe_SIMU validation truth:
 
 See `docs/VALIDATION.md` for the detailed manual protocol.
 
-## Gate D: current blocker
+## Gate D: resolved — wires must END on terminals
+
+Root cause found on 2026-12-04: the self-hold branch ran at `hold_x - 3`, *beside* the KM1
+13-14 contact's top terminal instead of ending on it. It rendered as connected, but CADe_SIMU
+left terminal 13 unconnected (network field `0`), so KM1 dropped when START was released.
+The "known-working" reference template has the same gap.
+
+Rule: control devices (contacts, pushbuttons, coils) have their top terminal at `(x, y)` and
+bottom terminal at `(x, y + 12)`; every wire must end exactly on those points. A test now
+enforces this. With the fix, the synthetic generator passed START latch, STOP and FR1 trip.
+
+## Gate D: historical notes
 
 Previous synthetic direct-starter builds render correctly and behave correctly while START is held, but a normal momentary START press does not reliably remain latched after START returns to rest.
 

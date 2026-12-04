@@ -63,3 +63,34 @@ def test_annotations_are_aligned_with_control_component_rows() -> None:
     assert stop_label.y == 101
     assert start_label.y == 119
     assert coil_label.y == 137
+
+
+def test_every_control_terminal_has_a_wire_ending_on_it() -> None:
+    """A wire that only passes beside a terminal renders but does not conduct in CADe_SIMU.
+
+    Control devices have their top terminal at (x, y) and bottom terminal at (x, y + 12).
+    Missing the KM1 13 terminal by 3 units is what broke the START self-hold (Gate D).
+    """
+    doc = CadDocument.parse(
+        build_direct_starter_with_control(DirectStarterSpec(include_explanations=False))
+    )
+    wire_ends: set[tuple[int | None, int | None]] = set()
+    for record in doc.records:
+        if record.type_code == int(CadType.WIRE):
+            wire_ends.update({(record.x, record.y), (record.x2, record.y2)})
+
+    two_terminal = {7000, 8000, 8001, 8018, 9000}
+    for record in doc.records:
+        if record.type_code in two_terminal:
+            assert record.y is not None
+            assert (record.x, record.y) in wire_ends, record.reference
+            assert (record.x, record.y + 12) in wire_ends, record.reference
+
+
+def test_self_hold_contact_terminals_are_on_start_networks() -> None:
+    doc = CadDocument.parse(
+        build_direct_starter_with_control(DirectStarterSpec(include_explanations=False))
+    )
+    start = next(r for r in doc.records if r.type_code == int(CadType.PUSHBUTTON_NO))
+    hold = next(r for r in doc.records if r.type_code == int(CadType.AUXILIARY_CONTACT_NO))
+    assert hold.star_fields[-2:] == start.star_fields[-2:]

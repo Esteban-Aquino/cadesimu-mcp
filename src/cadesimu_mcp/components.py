@@ -8,10 +8,14 @@ class CadType(IntEnum):
 
     FREE_TEXT = 8
     THREE_PHASE_MOTOR = 1000
+    STAR_DELTA_MOTOR = 1001
     THREE_POLE_CONTACTOR = 2001
     CONTROL_SUPPLY = 3000
     CONTROL_RETURN = 3001
     THREE_PHASE_SUPPLY = 3004
+    MANUAL_THREE_POLE_SWITCH = 2004
+    PE_SUPPLY = 3002
+    THREE_PHASE_SUPPLY_VARIANT = 3006
     SUPPLY_OR_TERMINAL_VARIANT = 3011
     WIRE = 4000
     JUNCTION = 4001
@@ -26,12 +30,15 @@ class CadType(IntEnum):
     PROTECTION_AUXILIARY = 6010
     AUXILIARY_CONTACT_NO = 7000
     AUXILIARY_CONTACT_NC = 7001
+    TIMED_ON_DELAY_NO = 7004
+    TIMED_ON_DELAY_NC = 7005
     PUSHBUTTON_NO = 8000
     PUSHBUTTON_NC = 8001
     MAINTAINED_SWITCH_NO = 8008
     OVERLOAD_CONTACT_VARIANT = 8017
     OVERLOAD_AUXILIARY = 8018
     CONTACTOR_COIL = 9000
+    ON_DELAY_TIMER_COIL = 9004
     INDICATOR_LAMP = 9008
 
 
@@ -56,6 +63,13 @@ TYPE_CODES: dict[int, str] = {
     int(CadType.PROTECTION_AUXILIARY): "protection_auxiliary",
     int(CadType.AUXILIARY_CONTACT_NO): "auxiliary_contact_no",
     int(CadType.AUXILIARY_CONTACT_NC): "auxiliary_contact_nc",
+    int(CadType.TIMED_ON_DELAY_NO): "timed_on_delay_contact_no",
+    int(CadType.TIMED_ON_DELAY_NC): "timed_on_delay_contact_nc",
+    int(CadType.ON_DELAY_TIMER_COIL): "on_delay_timer_coil",
+    int(CadType.STAR_DELTA_MOTOR): "star_delta_motor",
+    int(CadType.MANUAL_THREE_POLE_SWITCH): "manual_three_pole_switch",
+    int(CadType.PE_SUPPLY): "pe_supply",
+    int(CadType.THREE_PHASE_SUPPLY_VARIANT): "three_phase_supply_variant",
     int(CadType.PUSHBUTTON_NO): "pushbutton_no",
     int(CadType.PUSHBUTTON_NC): "pushbutton_nc",
     int(CadType.MAINTAINED_SWITCH_NO): "maintained_switch_no",
