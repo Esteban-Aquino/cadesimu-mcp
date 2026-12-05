@@ -15,7 +15,8 @@ Validated manually in the target CADe_SIMU installation:
 - [x] Free-text teaching annotations render correctly
 - [x] Combined power + control file opens and renders
 - [x] STOP, START, KM1 auxiliary contact and KM1 coil render
-- [ ] START/STOP simulation behaviour validated end-to-end
+- [x] START/STOP simulation behaviour validated end-to-end (2026-12-04, CADe_SIMU v4.2)
+- [x] Reversing and star-delta starters validated in simulation (2026-12-04)
 - [ ] PE/earth connection generated and validated
 - [ ] Non-electrical leader/callout line record identified
 - [ ] Broader component catalogue validated with controlled CADe_SIMU saves

@@ -115,13 +115,16 @@ def _append_self_hold_branch(
         )
     )
 
-    branch_x = layout.hold_x - 3
+    # The branch must END on the contact's top terminal (hold_x, start_y). The earlier
+    # layout ran it at hold_x - 3, beside the terminal: it rendered as connected but
+    # CADe_SIMU left terminal 13 unconnected, so KM1 dropped when START was released.
+    # Validated in CADe_SIMU v4.2 on 2026-12-04 (START latch, STOP, overload trip).
     add_wire(layout.hold_x, layout.start_bottom_y, layout.hold_x, layout.coil_y, HOLD_NET)
-    add_wire(branch_x, layout.branch_top_y, branch_x, layout.branch_bottom_y, BEFORE_START_NET)
+    add_wire(layout.hold_x, layout.branch_top_y, layout.hold_x, layout.start_y, BEFORE_START_NET)
     add_wire(
         layout.control_x,
         layout.branch_top_y,
-        branch_x,
+        layout.hold_x,
         layout.branch_top_y,
         BEFORE_START_NET,
     )

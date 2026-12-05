@@ -29,7 +29,13 @@ Free-text labels rendered in CADe_SIMU. The generator now aligns labels with the
 
 The combined direct-starter file opened and rendered QF1 auxiliary, FR1 auxiliary, STOP S0, START S1, KM1 auxiliary self-hold contact and KM1 coil.
 
-### Gate D — control simulation — REFERENCE-PRESERVING RETEST PENDING
+### Gate D — control simulation — PASS (2026-12-04)
+
+Fixed by ending the self-hold branch on KM1 13 at `(hold_x, start_y)` instead of 3 units
+beside it. Manual run in CADe_SIMU v4.2: close QF1 → momentary S1 → KM1 and M1 stay on →
+S0 stops → restart → FR1 trip stops. See AGENTS.md for the root cause.
+
+#### Historical notes
 
 Observed with the fully synthetic generator:
 
